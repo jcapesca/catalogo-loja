@@ -18,21 +18,61 @@ header{background:#0f4c81;color:#fff;padding:15px;position:sticky;top:0;z-index:
 .item{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:8px 0}.campo{margin-top:10px}
 .campo label{display:block;font-size:.85rem;font-weight:bold;margin-bottom:4px}.campo input,.campo select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
 .btn-whats{display:block;text-align:center;text-decoration:none;width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer;margin-top:15px}
+.resumo-linha{display:flex;justify-content:space-between;font-size:.95rem;margin-top:6px}
+.pix-box{background:#e8f5e9;border:1px solid #c8e6c9;padding:10px;border-radius:6px;margin-top:10px;font-size:.85rem;text-align:center}
+.btn-copy{background:#2e7d32;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;font-weight:bold;margin-top:6px}
 </style>
 </head>
 <body>
 <header><h2>JCA Pesca & Bazar</h2><button class="btn-cart" onclick="abrir()">🛒 Carrinho (<span id="qtd">0</span>)</button></header>
 <div class="filtros"><input type="text" id="busca" placeholder="Buscar produto ou código..." oninput="filtrar()"><div class="cats" id="cats"></div></div>
 <div class="grid" id="vitrine"><p>Carregando produtos...</p></div>
+
 <div class="modal-bg" id="modal"><div class="modal"><div>
 <div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Seu Pedido</h3><button onclick="fechar()" style="border:0;background:none;font-size:1.3rem;cursor:pointer">✕</button></div>
-<div id="itens"></div><h3 style="margin-top:12px;text-align:right">Total: R$ <span id="total">0,00</span></h3>
+<div id="itens"></div>
+
+<div style="margin-top:15px;background:#f8f9fa;padding:10px;border-radius:8px">
+  <div class="resumo-linha"><span>Subtotal:</span> <span>R$ <span id="subtotal">0,00</span></span></div>
+  <div class="resumo-linha"><span>Envio / Frete:</span> <span>R$ <span id="val-frete">0,00</span></span></div>
+  <hr style="margin:8px 0;border:0;border-top:1px solid #ddd">
+  <div class="resumo-linha" style="font-weight:bold;font-size:1.1rem;color:#0f4c81"><span>Total:</span> <span>R$ <span id="total">0,00</span></span></div>
+</div>
+
 <div class="campo"><label>Seu Nome *</label><input type="text" id="nome" oninput="updZap()"></div>
-<div class="campo"><label>Recebimento *</label><select id="entrega" onchange="mudarEnt()"><option value="Retirada na Loja">🏪 Retirar na Loja (Grátis)</option><option value="Entrega Local">🛵 Entrega Local / Motoboy</option><option value="Correios/Transportadora">📦 Correios / Transportadora</option></select></div>
-<div class="campo" id="info-ret" style="background:#eef6ff;padding:8px;border-radius:6px;font-size:.85rem">📍 Retirada na Loja Física - São Gonçalo/RJ</div>
-<div class="campo" id="box-end" style="display:none"><label>Endereço e CEP *</label><input type="text" id="end" oninput="updZap()"></div>
-<div class="campo"><label>Pagamento</label><select id="pag" onchange="updZap()"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></div>
+<div class="campo"><label>Recebimento *</label>
+  <select id="entrega" onchange="mudarEnt()">
+    <option value="Retirada na Loja">🏪 Retirar na Loja - Rio do Ouro (Grátis)</option>
+    <option value="Entrega Local">🛵 Motoboy / Entrega Local (R$ 10,00)</option>
+    <option value="Correios/Transportadora">📦 Correios / Transportadora (R$ 22,00)</option>
+  </select>
+</div>
+
+<div class="campo" id="info-ret" style="background:#eef6ff;padding:8px;border-radius:6px;font-size:.85rem">📍 Retirada na Loja Física - RJ-106, Rio do Ouro, São Gonçalo/RJ</div>
+
+<div class="campo" id="box-end" style="display:none">
+  <label>CEP *</label>
+  <input type="text" id="cep" placeholder="00000-000" maxlength="9" onblur="buscarCEP()">
+  <label style="margin-top:8px">Endereço Completo *</label>
+  <input type="text" id="end" placeholder="Rua, Número, Bairro, Cidade" oninput="updZap()">
+</div>
+
+<div class="campo">
+  <label>Pagamento</label>
+  <select id="pag" onchange="mudarPag()">
+    <option value="Pix">Pix</option>
+    <option value="Cartão">Cartão</option>
+    <option value="Dinheiro">Dinheiro</option>
+  </select>
+</div>
+
+<div class="pix-box" id="box-pix">
+  <div>Chave Pix CNPJ / Telefone: <b>21967601536</b></div>
+  <button class="btn-copy" onclick="copiarPix()">📋 Copiar Chave Pix</button>
+</div>
+
 </div><a id="link-zap" class="btn-whats" href="#" target="_blank" onclick="return validar()">🚀 Enviar no WhatsApp</a></div></div>
+
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxqUJKMryNx--hxaIgk0eVWoezzTc4VpRX92mgKW0PktIAQh1zNcYZVpnSPHe55E4M/exec";
 const ZAP = "5521967601536";
@@ -52,7 +92,7 @@ function carregarDados(rows) {
   desenhar(prods);
 }
 
-fetch(API_URL)
+fetch(API_URL, { redirect: "follow" })
   .then(r => r.json())
   .then(rows => carregarDados(rows))
   .catch(() => document.getElementById("vitrine").innerHTML = "<p>Erro ao carregar produtos.</p>");
@@ -62,23 +102,83 @@ function filtrar(){ const t = document.getElementById("busca").value.toLowerCase
 function desenhar(l){ document.getElementById("vitrine").innerHTML = l.map(p => `<div class="card"><div><img src="${p.foto}" onerror="this.src='${IMG}'"><small style="color:#777">Cód: ${p.sku}</small><div style="font-weight:bold;margin:4px 0">${p.nome}</div></div><div><div class="preco">R$ ${p.preco.toFixed(2).replace(".",",")}</div><button class="btn-add" onclick="add('${p.sku}')">+ Adicionar</button></div></div>`).join("") || "<p>Nenhum item encontrado.</p>"; }
 function add(sku){ const i = cart.find(x => x.sku === sku); if(i){ if(i.qtd < i.est) i.qtd++; else alert("Estoque máximo."); } else { const prod = prods.find(x => x.sku === sku); if(prod) cart.push({...prod, qtd:1}); } att(); }
 function mQtd(sku, d){ const i = cart.findIndex(x => x.sku === sku); if(i === -1) return; const n = cart[i].qtd + d; if(n > cart[i].est) return alert("Estoque máximo."); cart[i].qtd = n; if(cart[i].qtd <= 0) cart.splice(i,1); att(); }
-function att(){ document.getElementById("qtd").innerText = cart.reduce((s,i)=>s+i.qtd,0); document.getElementById("total").innerText = cart.reduce((s,i)=>s+i.preco*i.qtd,0).toFixed(2).replace(".",","); document.getElementById("itens").innerHTML = cart.map(i => `<div class="item"><div><b>${i.nome}</b><br>R$ ${(i.preco*i.qtd).toFixed(2).replace(".",",")}</div><div><button onclick="mQtd('${i.sku}',-1)">-</button> <span style="margin:0 6px">${i.qtd}</span> <button onclick="mQtd('${i.sku}',1)">+</button></div></div>`).join("") || "<p>Carrinho vazio.</p>"; updZap(); }
+
+function obterValorFrete() {
+  const tipo = document.getElementById("entrega").value;
+  if (tipo === "Retirada na Loja") return 0.00;
+  if (tipo === "Entrega Local") return 10.00;
+  if (tipo === "Correios/Transportadora") return 22.00;
+  return 0.00;
+}
+
+function att(){
+  const subtotal = cart.reduce((s,i) => s + (i.preco * i.qtd), 0);
+  const frete = cart.length > 0 ? obterValorFrete() : 0.00;
+  const total = subtotal + frete;
+
+  document.getElementById("qtd").innerText = cart.reduce((s,i) => s + i.qtd, 0);
+  document.getElementById("subtotal").innerText = subtotal.toFixed(2).replace(".",",");
+  document.getElementById("val-frete").innerText = frete.toFixed(2).replace(".",",");
+  document.getElementById("total").innerText = total.toFixed(2).replace(".",",");
+
+  document.getElementById("itens").innerHTML = cart.map(i => `<div class="item"><div><b>${i.nome}</b><br>R$ ${(i.preco*i.qtd).toFixed(2).replace(".",",")}</div><div><button onclick="mQtd('${i.sku}',-1)">-</button> <span style="margin:0 6px">${i.qtd}</span> <button onclick="mQtd('${i.sku}',1)">+</button></div></div>`).join("") || "<p>Carrinho vazio.</p>";
+  updZap();
+}
+
 function abrir(){ document.getElementById("modal").style.display = "flex"; att(); }
 function fechar(){ document.getElementById("modal").style.display = "none"; }
-function mudarEnt(){ const r = document.getElementById("entrega").value === "Retirada na Loja"; document.getElementById("info-ret").style.display = r ? "block" : "none"; document.getElementById("box-end").style.display = r ? "none" : "block"; updZap(); }
+
+function mudarEnt(){
+  const r = document.getElementById("entrega").value === "Retirada na Loja";
+  document.getElementById("info-ret").style.display = r ? "block" : "none";
+  document.getElementById("box-end").style.display = r ? "none" : "block";
+  att();
+}
+
+function mudarPag(){
+  const p = document.getElementById("pag").value;
+  document.getElementById("box-pix").style.display = (p === "Pix") ? "block" : "none";
+  updZap();
+}
+
+function buscarCEP() {
+  const c = document.getElementById("cep").value.replace(/\D/g, "");
+  if (c.length === 8) {
+    fetch(`https://viacep.com.br/ws/${c}/json/`)
+      .then(r => r.json())
+      .then(d => {
+        if (!d.erro) {
+          document.getElementById("end").value = `${d.logradouro}, , ${d.bairro} - ${d.localidade}/${d.uf}`;
+          updZap();
+        }
+      });
+  }
+}
+
+function copiarPix() {
+  navigator.clipboard.writeText("21967601536");
+  alert("Chave Pix copiada!");
+}
 
 function updZap(){
   const n = document.getElementById("nome").value.trim(), e = document.getElementById("entrega").value, end = document.getElementById("end").value.trim(), p = document.getElementById("pag").value;
+  const subtotal = document.getElementById("subtotal").innerText;
+  const frete = document.getElementById("val-frete").innerText;
+  const total = document.getElementById("total").innerText;
+
   let m = `*Novo Pedido - JCA Pesca & Bazar*\n\n*Cliente:* ${n}\n*Recebimento:* ${e}\n` + (e !== "Retirada na Loja" ? `*Endereço:* ${end}\n` : "") + `*Pagamento:* ${p}\n\n*Itens do Pedido:*\n`;
   cart.forEach(i => m += `• ${i.qtd}x ${i.nome} (Cód: ${i.sku}) - R$ ${(i.preco*i.qtd).toFixed(2).replace(".",",")}\n`);
-  m += `\n*Total: R$ ${document.getElementById("total").innerText}*`;
+  m += `\n*Subtotal:* R$ ${subtotal}`;
+  m += `\n*Envio / Frete:* R$ ${frete}`;
+  m += `\n*Total a Pagar: R$ ${total}*`;
+
   document.getElementById("link-zap").href = `https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`;
 }
 
 function validar(){
   if(cart.length === 0){ alert("Seu carrinho está vazio."); return false; }
   if(!document.getElementById("nome").value.trim()){ alert("Por favor, preencha seu nome."); return false; }
-  if(document.getElementById("entrega").value !== "Retirada na Loja" && !document.getElementById("end").value.trim()){ alert("Por favor, preencha o endereço e CEP."); return false; }
+  if(document.getElementById("entrega").value !== "Retirada na Loja" && !document.getElementById("end").value.trim()){ alert("Por favor, preencha o endereço."); return false; }
   updZap();
   return true;
 }
