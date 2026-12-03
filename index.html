@@ -243,13 +243,14 @@ function carregarDados(rows) {
     cat: String(r.categoria || "Geral").trim(),
     desc: String(r.descricao || r.descrição || "").trim(),
     preco: typeof r.preco === "number" ? r.preco : parseFloat(String(r.preco || "0").replace("R$","").replace(/\./g,"").replace(",",".")) || 0,
-    foto: String(r.foto || "").trim().startsWith("http") ? String(r.foto).trim() : IMG,
+    // Se a foto estiver vazia na planilha, usa a imagem padrao de substituição
+    foto: (r.foto && String(r.foto).trim().startsWith("http")) ? String(r.foto).trim() : IMG,
     est: parseInt(r.estoque) || 0
   })).filter(p => p.nome && p.est > 0);
+  
   document.getElementById("cats").innerHTML = ["Todos", ...new Set(prods.map(p => p.cat))].map(c => `<button class="cat-btn ${c==='Todos'?'ativa':''}" onclick="setCat('${c}',this)">${c}</button>`).join("");
   desenhar(prods);
 }
-
 // Mecanismo de timeout (1.5s) para garantir que a vitrine nunca fique travada
 const controller = new AbortController();
 const timeoutId = setTimeout(() => controller.abort(), 1500);
