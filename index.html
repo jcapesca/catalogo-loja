@@ -5,8 +5,20 @@
 <title>JCA Pesca & Bazar</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#f4f6f9;padding-bottom:60px}
-header{background:#0f4c81;color:#fff;padding:15px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
-.btn-cart{background:#25d366;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+
+/* NOVO CABEÇALHO INTEGRADO */
+header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.header-info-container{display:flex;align-items:center;gap:12px}
+.header-logo{width:50px;height:50px;object-fit:cover;border-radius:50%;background:#fff;border:2px solid #fff}
+.header-text h1{font-size:1.15rem;font-weight:bold;margin:0}
+.header-cnpj{font-size:0.75rem;opacity:0.85;margin-top:2px}
+.header-contacts{display:flex;flex-direction:column;gap:3px;font-size:0.78rem}
+.header-contacts a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:4px;transition:opacity 0.2s}
+.header-contacts a:hover{opacity:0.8}
+
+.btn-cart{background:#25d366;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.btn-cart:hover{background:#20ba5a}
+
 .filtros{max-width:1000px;margin:15px auto;padding:0 15px}#busca{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin-bottom:10px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.cat-btn{background:#fff;border:1px solid #ddd;padding:6px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}
 .cat-btn.ativa{background:#0f4c81;color:#fff}.grid{max-width:1000px;margin:0 auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
@@ -37,10 +49,35 @@ header{background:#0f4c81;color:#fff;padding:15px;position:sticky;top:0;z-index:
 .det-card{background:#fff;width:100%;max-width:420px;border-radius:12px;padding:20px;position:relative;max-height:90vh;overflow-y:auto}
 .det-card img{width:100%;height:200px;object-fit:contain;margin-bottom:12px}
 .det-desc{font-size:.92rem;color:#444;line-height:1.45;margin:10px 0 16px;white-space:pre-line;background:#f8f9fa;padding:10px;border-radius:8px}
+
+@media(max-width:568px){
+  header{flex-direction:column;align-items:flex-start;padding:12px 15px}
+  .header-contacts{flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .btn-cart{width:100%;justify-content:center;margin-top:6px}
+}
 </style>
 </head>
 <body>
-<header><h2>JCA Pesca & Bazar</h2><button class="btn-cart" onclick="abrir()">🛒 Carrinho (<span id="qtd">0</span>)</button></header>
+
+<header>
+  <div class="header-info-container">
+    <!-- SUA LOGO DO POSTIMG -->
+    <img src="https://i.postimg.cc/mD8G69jC/Design-sem-nome.png" alt="Logo JCA" class="header-logo">
+    <div class="header-text">
+      <h1>JCA Pesca & Bazar</h1>
+      <div class="header-cnpj">CNPJ: 26.578.991/0001-88</div>
+    </div>
+  </div>
+  
+  <div class="header-contacts">
+    <a href="https://wa.me/5521967601536" target="_blank">📞 (21) 96760-1536</a>
+    <a href="mailto:vendasjca@yahoo.com">📧 vendasjca@yahoo.com</a>
+    <a href="https://www.instagram.com/jcaartigosdepesca/" target="_blank">📸 @jcaartigosdepesca</a>
+  </div>
+
+  <button class="btn-cart" onclick="abrir()">🛒 Carrinho (<span id="qtd">0</span>)</button>
+</header>
+
 <div class="filtros"><input type="text" id="busca" placeholder="Buscar produto ou código..." oninput="filtrar()"><div class="cats" id="cats"></div></div>
 <div class="grid" id="vitrine"><p>Carregando produtos...</p></div>
 
@@ -113,14 +150,14 @@ header{background:#0f4c81;color:#fff;padding:15px;position:sticky;top:0;z-index:
 </div><a id="link-zap" class="btn-whats" href="#" target="_blank" onclick="return validar()">🚀 Enviar Pedido no WhatsApp</a></div></div>
 
 <script>
-const API_URL = "https://google.com";
+const API_URL = "https://script.google.com/macros/s/AKfycbxqUJKMryNx--hxaIgk0eVWoezzTc4VpRX92mgKW0PktIAQh1zNcYZVpnSPHe55E4M/exec";
 const ZAP = "5521967601536";
 const PIX_CHAVE = "+5521967601536";
 const PIX_NOME = "JCA PESCA E BAZAR";
 const PIX_CIDADE = "SAO GONCALO";
 
 let prods = [], cart = [], cat = "Todos";
-const IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>";
+const IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>";
 
 function carregarDados(rows) {
   prods = (rows || []).map(r => ({
@@ -239,7 +276,7 @@ function mudarPag(){
 function buscarCEP(){
   const c = document.getElementById("cep").value.replace(/\D/g,"");
   if(c.length !== 8) return;
-  fetch("https://viacep.com.br" + c + "/json/").then(r=>r.json()).then(d=>{
+  fetch("https://viacep.com.br/ws/" + c + "/json/").then(r=>r.json()).then(d=>{
     if(!d.erro) document.getElementById("end").value = `${d.logradouro}, Nº __, ${d.bairro}, ${d.localidade}/${d.uf}`;
     updZap();
   });
@@ -291,7 +328,7 @@ function updZap(){
   if(pag === "Pix") msg += ` (Enviarei o comprovante em seguida)`;
   if(pag === "Cartão" && ent === "Correios/Transportadora") msg += ` (Aguardando link Mercado Pago)`;
 
-  document.getElementById("link-zap").href = "https://wa.me" + ZAP + "?text=" + encodeURIComponent(msg);
+  document.getElementById("link-zap").href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(msg);
 }
 
 function validar(){
@@ -306,3 +343,7 @@ function validar(){
 }
 
 function abrir(){ att(); document.getElementById("modal").style.display = "flex"; }
+function fechar(){ document.getElementById("modal").style.display = "none"; }
+</script>
+</body>
+</html>
