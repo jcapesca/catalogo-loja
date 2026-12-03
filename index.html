@@ -4,12 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JCA Pesca & Bazar</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#f4f6f9;padding-bottom:80px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#f4f6f9;padding-bottom:60px}
 
 /* NOVO CABEÇALHO INTEGRADO */
 header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
 .header-info-container{display:flex;align-items:center;gap:12px}
-.header-logo{width:50px;height:50px;object-fit:cover;border-radius:50%;background:#fff;border:2px solid #fff}
+/* AJUSTADO: Logo JCA Artigos de Pesca com fundo branco circular e destaque */
+.header-logo{width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.15);padding:2px}
 .header-text h1{font-size:1.15rem;font-weight:bold;margin:0}
 .header-cnpj{font-size:0.75rem;opacity:0.85;margin-top:2px}
 .header-contacts{display:flex;flex-direction:column;gap:3px;font-size:0.78rem}
@@ -50,7 +51,7 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
 .det-card img{width:100%;height:200px;object-fit:contain;margin-bottom:12px}
 .det-desc{font-size:.92rem;color:#444;line-height:1.45;margin:10px 0 16px;white-space:pre-line;background:#f8f9fa;padding:10px;border-radius:8px}
 
-/* NOVO: BOTÃO FLUTUANTE DE WHATSAPP */
+/* BOTÃO FLUTUANTE DE WHATSAPP */
 .whats-float-container {
   position: fixed;
   bottom: 20px;
@@ -95,7 +96,6 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
   transition: opacity 0.3s ease, transform 0.3s ease;
   border: 1px solid #ddd;
 }
-/* Balão aparece ao passar o mouse (ou ao carregar) */
 .whats-float-container:hover .whats-float-tooltip {
   opacity: 1;
   transform: translateX(0);
@@ -105,10 +105,9 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
   header{flex-direction:column;align-items:flex-start;padding:12px 15px}
   .header-contacts{flex-direction:row;flex-wrap:wrap;gap:10px;margin-top:4px}
   .btn-cart{width:100%;justify-content:center;margin-top:6px}
-  /* Ajuste para mobile no botão flutuante */
   .whats-float-btn { width: 48px; height: 48px; }
   .whats-float-btn svg { width: 26px; height: 26px; }
-  .whats-float-tooltip { display: none; } /* Oculta tooltip no celular para não cobrir a tela */
+  .whats-float-tooltip { display: none; }
 }
 </style>
 </head>
@@ -116,7 +115,8 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
 
 <header>
   <div class="header-info-container">
-    <img src="https://i.postimg.cc/mD8G69jC/Design-sem-nome.png" alt="Logo JCA" class="header-logo">
+    <!-- LOGO ATUALIZADA DO JCA ARTIGOS DE PESCA -->
+    <img src="https://i.postimg.cc/FsY5nrfy/JCA-logo-correta.png" alt="Logo JCA" class="header-logo">
     <div class="header-text">
       <h1>JCA Pesca & Bazar</h1>
       <div class="header-cnpj">CNPJ: 26.578.991/0001-88</div>
@@ -135,9 +135,9 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
 <div class="filtros"><input type="text" id="busca" placeholder="Buscar produto ou código..." oninput="filtrar()"><div class="cats" id="cats"></div></div>
 <div class="grid" id="vitrine"><p>Carregando produtos...</p></div>
 
-<!-- NOVO: BOTÃO WHATSAPP FLUTUANTE -->
+<!-- BOTÃO WHATSAPP FLUTUANTE -->
 <a href="https://wa.me/5521967601536?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20antes%20de%20fechar%20meu%20pedido." target="_blank" class="whats-float-container" title="Dúvidas? Fale Conosco">
   <span class="whats-float-tooltip">Dúvidas? Chame aqui!</span>
   <div class="whats-float-btn">
     <svg viewBox="0 0 24 24">
-      <path d="M.057 24l1.687-6.163c-1.0
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.26
