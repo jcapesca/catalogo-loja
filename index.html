@@ -142,3 +142,167 @@ fetch(API_URL, { redirect: "follow" })
   .catch(() => document.getElementById("vitrine").innerHTML = "<p>Erro ao carregar produtos.</p>");
 
 function setCat(c, b){ cat = c; document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("ativa")); b.classList.add("ativa"); filtrar(); }
+
+function filtrar(){
+  const t = document.getElementById("busca").value.toLowerCase();
+  desenhar(prods.filter(p => (cat === "Todos" || p.cat === cat) && (p.nome.toLowerCase().includes(t) || p.sku.toLowerCase().includes(t) || p.desc.toLowerCase().includes(t))));
+}
+
+function desenhar(l){
+  document.getElementById("vitrine").innerHTML = l.map(p => `
+    <div class="card">
+      <div>
+        <img src="${p.foto}" onerror="this.src='${IMG}'" onclick="verDet('${p.sku}')">
+        <small style="color:#777">Cód: ${p.sku}</small>
+        <div style="font-weight:bold;margin:4px 0;cursor:pointer" onclick="verDet('${p.sku}')">${p.nome}</div>
+        <div class="desc-curta">${p.desc || "Clique para ver detalhes do produto."}</div>
+        <span class="link-det" onclick="verDet('${p.sku}')">Ver descrição</span>
+      </div>
+      <div>
+        <div class="preco">R$ ${p.preco.toFixed(2).replace(".",",")}</div>
+        <button class="btn-add" onclick="add('${p.sku}')">+ Adicionar</button>
+      </div>
+    </div>`).join("") || "<p>Nenhum item encontrado.</p>";
+}
+
+function verDet(sku){
+  const p = prods.find(x => x.sku === sku);
+  if(!p) return;
+  document.getElementById("det-img").src = p.foto;
+  document.getElementById("det-sku").innerText = `Código: ${p.sku} | Categoria: ${p.cat} | Disponível: ${p.est} un.`;
+  document.getElementById("det-nome").innerText = p.nome;
+  document.getElementById("det-preco").innerText = `R$ ${p.preco.toFixed(2).replace(".",",")}`;
+  document.getElementById("det-desc").innerText = p.desc || "Produto disponível na JCA Pesca & Bazar. Entre em contato pelo WhatsApp para mais especificações técnicas.";
+  document.getElementById("det-btn").onclick = () => { add(p.sku); fecharDet(); };
+  document.getElementById("modal-det").style.display = "flex";
+}
+function fecharDet(){ document.getElementById("modal-det").style.display = "none"; }
+
+function add(sku){ const i = cart.find(x => x.sku === sku); if(i){ if(i.qtd < i.est) i.qtd++; else alert("Estoque máximo atingido."); } else { const prod = prods.find(x => x.sku === sku); if(prod) cart.push({...prod, qtd:1}); } att(); }
+function mQtd(sku, d){ const i = cart.findIndex(x => x.sku === sku); if(i === -1) return; const n = cart[i].qtd + d; if(n > cart[i].est) return alert("Estoque máximo atingido."); cart[i].qtd = n; if(cart[i].qtd <= 0) cart.splice(i,1); att(); }
+
+function obterValorFrete() {
+  const tipo = document.getElementById("entrega").value;
+  if (tipo === "Retirada na Loja") return 0.00;
+  if (tipo === "Entrega Local") return 10.00;
+  return 22.00;
+}
+
+function att(){
+  const totalItens = cart.reduce((s, x) => s + x.qtd, 0);
+  document.getElementById("qtd").innerText = totalItens;
+  document.getElementById("itens").innerHTML = cart.map(x => `
+    <div class="item">
+      <div style="font-size:.88rem"><b>${x.nome}</b><br><small>R$ ${x.preco.toFixed(2).replace(".",",")} un.</small></div>
+      <div class="qtd-ctrl" style="display:flex;align-items:center;gap:6px">
+        <button onclick="mQtd('${x.sku}',-1)">-</button>
+        <span>${x.qtd}</span>
+        <button onclick="mQtd('${x.sku}',1)">+</button>
+      </div>
+    </div>`).join("") || "<p style='color:#777;font-size:.9rem'>Seu carrinho está vazio.</p>";
+
+  const sub = cart.reduce((s, x) => s + (x.preco * x.qtd), 0);
+  const frete = totalItens > 0 ? obterValorFrete() : 0;
+  const tot = sub + frete;
+
+  document.getElementById("subtotal").innerText = sub.toFixed(2).replace(".",",");
+  document.getElementById("val-frete").innerText = frete.toFixed(2).replace(".",",");
+  document.getElementById("total").innerText = tot.toFixed(2).replace(".",",");
+
+  document.getElementById("pix-payload").value = gerarPayloadPix(tot);
+  updZap();
+}
+
+function mudarEnt(){
+  const tipo = document.getElementById("entrega").value;
+  document.getElementById("info-ret").style.display = tipo === "Retirada na Loja" ? "block" : "none";
+  document.getElementById("box-end").style.display = tipo === "Retirada na Loja" ? "none" : "block";
+  mudarPag();
+  att();
+}
+
+function mudarPag(){
+  const pag = document.getElementById("pag").value;
+  const tipoEnt = document.getElementById("entrega").value;
+  document.getElementById("box-pix").style.display = pag === "Pix" ? "block" : "none";
+  document.getElementById("box-cartao").style.display = pag === "Cartão" ? "block" : "none";
+  document.getElementById("box-dinheiro").style.display = pag === "Dinheiro" ? "block" : "none";
+
+  if(pag === "Cartão"){
+    document.getElementById("txt-cartao").innerHTML = tipoEnt === "Correios/Transportadora"
+      ? "💳 Enviaremos o <b>Link de Pagamento seguro do Mercado Pago</b> pelo WhatsApp para você pagar no cartão."
+      : "💳 Pagamento na maquininha <b>Mercado Pago</b> no momento da retirada ou entrega.";
+  }
+  updZap();
+}
+
+function buscarCEP(){
+  const c = document.getElementById("cep").value.replace(/\D/g,"");
+  if(c.length !== 8) return;
+  fetch("https://viacep.com.br" + c + "/json/").then(r=>r.json()).then(d=>{
+    if(!d.erro) document.getElementById("end").value = `${d.logradouro}, Nº __, ${d.bairro}, ${d.localidade}/${d.uf}`;
+    updZap();
+  });
+}
+
+function gerarPayloadPix(valor){
+  const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+  const gui = f("00", "br.gov.bcb.pix");
+  const chave = f("01", PIX_CHAVE);
+  const infoConta = f("26", gui + chave);
+  const valStr = valor > 0 ? f("54", valor.toFixed(2)) : "";
+  const semCrc = f("00","01") + infoConta + f("52","0000") + f("53","986") + valStr + f("58","BR") + f("59",PIX_NOME) + f("60",PIX_CIDADE) + f("62",f("05","JCAPESCA")) + "6304";
+  let crc = 0xFFFF;
+  for(let i=0; i<semCrc.length; i++){
+    crc ^= semCrc.charCodeAt(i) << 8;
+    for(let j=0; j<8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+  }
+  return semCrc + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+}
+
+function copiarPix(){
+  const campo = document.getElementById("pix-payload");
+  campo.select();
+  navigator.clipboard.writeText(campo.value);
+  alert("Código Pix Copia e Cola copiado com o valor exato do pedido!");
+}
+
+function updZap(){
+  const nome = document.getElementById("nome").value.trim();
+  const ent = document.getElementById("entrega").value;
+  const cep = document.getElementById("cep").value.trim();
+  const end = document.getElementById("end").value.trim();
+  const pag = document.getElementById("pag").value;
+  const troco = document.getElementById("troco").value.trim();
+
+  const sub = cart.reduce((s, x) => s + (x.preco * x.qtd), 0);
+  const frete = cart.length > 0 ? obterValorFrete() : 0;
+  const tot = sub + frete;
+
+  let msg = `*NOVO PEDIDO - JCA PESCA & BAZAR*\n\n`;
+  msg += `*Cliente:* ${nome || "Não informado"}\n`;
+  msg += `*Itens:*\n` + cart.map(x => `• ${x.qtd}x ${x.nome} (Cód: ${x.sku}) - R$ ${(x.preco*x.qtd).toFixed(2).replace(".",",")}`).join("\n");
+  msg += `\n\n*Subtotal:* R$ ${sub.toFixed(2).replace(".",",")}`;
+  msg += `\n*Recebimento:* ${ent} (R$ ${frete.toFixed(2).replace(".",",")})`;
+  if(ent !== "Retirada na Loja") msg += `\n*Endereço:* ${end} - CEP: ${cep}`;
+  msg += `\n*Total:* R$ ${tot.toFixed(2).replace(".",",")}`;
+  msg += `\n*Pagamento:* ${pag}`;
+  if(pag === "Dinheiro" && troco) msg += ` (Troco: ${troco})`;
+  if(pag === "Pix") msg += ` (Enviarei o comprovante em seguida)`;
+  if(pag === "Cartão" && ent === "Correios/Transportadora") msg += ` (Aguardando link Mercado Pago)`;
+
+  document.getElementById("link-zap").href = "https://wa.me" + ZAP + "?text=" + encodeURIComponent(msg);
+}
+
+function validar(){
+  if(cart.length === 0){ alert("Adicione pelo menos 1 produto no carrinho."); return false; }
+  if(!document.getElementById("nome").value.trim()){ alert("Por favor, preencha seu nome."); return false; }
+  const ent = document.getElementById("entrega").value;
+  const pag = document.getElementById("pag").value;
+  if(ent !== "Retirada na Loja" && !document.getElementById("end").value.trim()){ alert("Por favor, preencha o endereço completo para entrega."); return false; }
+  if(ent === "Correios/Transportadora" && pag === "Dinheiro"){ alert("Pagamento em dinheiro não está disponível para envios pelos Correios. Escolha Pix ou Cartão."); return false; }
+  updZap();
+  return true;
+}
+
+function abrir(){ att(); document.getElementById("modal").style.display = "flex"; }
