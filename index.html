@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JCA Pesca & Bazar</title>
+<!-- ÍCONES FONT AWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#f4f6f9;padding-bottom:80px}
 
+/* CABEÇALHO INSTITUCIONAL */
 header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
 .header-info-container{display:flex;align-items:center;gap:12px}
 .header-logo-svg{width:56px;height:56px;min-width:56px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,0.15);padding:2px}
@@ -19,6 +21,7 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
 .btn-cart{background:#25d366;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
 .btn-cart:hover{background:#20ba5a}
 
+/* BARRA DE BUSCA */
 .filtros{max-width:1000px;margin:15px auto;padding:0 15px}
 .busca-container{position:relative;width:100%;margin-bottom:12px}
 .busca-container i.fa-search{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#0f4c81;font-size:1.1rem}
@@ -33,7 +36,15 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
 .desc-curta{font-size:.8rem;color:#666;margin:4px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.2em}
 .link-det{font-size:.78rem;color:#0f4c81;text-decoration:underline;cursor:pointer;margin-bottom:6px;display:inline-block}
 .preco{font-size:1.1rem;font-weight:bold;color:#0f4c81;margin:4px 0 8px}
+
+/* CONTADOR DE QUANTIDADE NOS CARDS DA VITRINE */
+.card-qtd-selector{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;background:#f0f4f8;padding:4px;border-radius:6px;border:1px solid #d0dbe5}
+.card-qtd-selector button{background:#0f4c81;color:#fff;border:0;width:28px;height:28px;border-radius:4px;font-weight:bold;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.card-qtd-selector button:hover{background:#1e88e5}
+.card-qtd-selector input{width:40px;text-align:center;border:1px solid #ccc;border-radius:4px;padding:4px;font-weight:bold;font-size:0.9rem}
+
 .btn-add{width:100%;background:#1e88e5;color:#fff;border:0;padding:9px;border-radius:6px;font-weight:bold;cursor:pointer}
+.btn-add:hover{background:#1565c0}
 
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;justify-content:flex-end}
 .modal{background:#fff;width:100%;max-width:400px;height:100%;padding:20px;overflow-y:auto;display:flex;flex-direction:column;justify-content:space-between}
@@ -77,32 +88,12 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
   align-items: center;
   transition: transform 0.2s ease-in-out;
 }
-.whats-float-btn:hover {
-  transform: scale(1.1);
-}
-.whats-float-btn i {
-  color: #fff;
-  font-size: 28px;
-}
+.whats-float-btn:hover { transform: scale(1.1); }
+.whats-float-btn i { color: #fff; font-size: 28px; }
 .whats-float-tooltip {
-  background: #fff;
-  color: #333;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: bold;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  border: 1px solid #ddd;
+  background: #fff; color: #333; padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.15); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(10px); transition: opacity 0.3s ease, transform 0.3s ease; border: 1px solid #ddd;
 }
-.whats-float-container:hover .whats-float-tooltip {
-  opacity: 1;
-  transform: translateX(0);
-}
+.whats-float-container:hover .whats-float-tooltip { opacity: 1; transform: translateX(0); }
 
 @media(max-width:568px){
   header{flex-direction:column;align-items:flex-start;padding:12px 15px}
@@ -110,4 +101,395 @@ header{background:#0f4c81;color:#fff;padding:12px 15px;position:sticky;top:0;z-i
   .btn-cart{width:100%;justify-content:center;margin-top:6px}
   .whats-float-btn { width: 48px; height: 48px; }
   .whats-float-btn i { font-size: 24px; }
-  .whats-float-tooltip { display
+  .whats-float-tooltip { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-info-container">
+    <svg class="header-logo-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0f4c81" stroke="#fbc02d" stroke-width="4"/>
+      <path d="M 20 65 Q 50 25 80 65 Q 50 45 20 65 Z" fill="#fbc02d"/>
+      <text x="50%" y="45%" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">JCA</text>
+      <text x="50%" y="78%" font-size="9" font-weight="bold" fill="#fbc02d" text-anchor="middle" font-family="sans-serif">PESCA</text>
+    </svg>
+    
+    <div class="header-text">
+      <h1>JCA Pesca & Bazar</h1>
+      <div class="header-cnpj">CNPJ: 26.578.991/0001-88</div>
+    </div>
+  </div>
+  
+  <div class="header-contacts">
+    <a href="https://wa.me/5521967601536" target="_blank"><i class="fab fa-whatsapp"></i> (21) 96760-1536</a>
+    <a href="mailto:vendasjca@yahoo.com"><i class="far fa-envelope"></i> vendasjca@yahoo.com</a>
+    <a href="https://www.instagram.com/jcaartigosdepesca/" target="_blank"><i class="fab fa-instagram"></i> @jcaartigosdepesca</a>
+  </div>
+
+  <button class="btn-cart" onclick="abrir()"><i class="fas fa-shopping-cart"></i> Carrinho (<span id="qtd">0</span>)</button>
+</header>
+
+<div class="filtros">
+  <div class="busca-container">
+    <i class="fas fa-search"></i>
+    <input type="text" id="busca" placeholder="🔍 Digite o nome do produto, código SKU ou descrição..." oninput="filtrar()">
+    <button class="btn-limpar-busca" id="btn-limpar" onclick="limparBusca()"><i class="fas fa-times-circle"></i></button>
+  </div>
+  <div class="cats" id="cats"></div>
+</div>
+
+<div class="grid" id="vitrine"><p>Carregando produtos...</p></div>
+
+<a href="https://wa.me/5521967601536?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20antes%20de%20fechar%20meu%20pedido." target="_blank" class="whats-float-container" title="Dúvidas? Fale Conosco">
+  <span class="whats-float-tooltip">Dúvidas? Chame aqui!</span>
+  <div class="whats-float-btn"><i class="fab fa-whatsapp"></i></div>
+</a>
+
+<!-- MODAL DE DETALHES COM CONTADOR DE QUANTIDADE -->
+<div class="det-bg" id="modal-det" onclick="if(event.target===this)fecharDet()">
+  <div class="det-card">
+    <button onclick="fecharDet()" style="position:absolute;right:15px;top:12px;border:0;background:none;font-size:1.4rem;cursor:pointer">✕</button>
+    <img id="det-img" src="">
+    <small id="det-sku" style="color:#777"></small>
+    <h3 id="det-nome" style="margin:4px 0"></h3>
+    <div id="det-preco" class="preco" style="font-size:1.3rem"></div>
+    <div id="det-desc" class="det-desc"></div>
+    
+    <div class="card-qtd-selector" style="margin-bottom:12px">
+      <span style="font-size:.85rem;font-weight:bold;margin-right:8px">Qtd desejada:</span>
+      <button onclick="alterarQtdInput('det-qtd-num', -1)">-</button>
+      <input type="number" id="det-qtd-num" value="1" min="1" readonly>
+      <button onclick="alterarQtdInput('det-qtd-num', 1)">+</button>
+    </div>
+
+    <button id="det-btn" class="btn-add">+ Adicionar ao Carrinho</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal" onclick="if(event.target===this)fechar()"><div class="modal"><div>
+<div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Seu Pedido</h3><button onclick="fechar()" style="border:0;background:none;font-size:1.3rem;cursor:pointer">✕</button></div>
+<div id="itens"></div>
+
+<div style="margin-top:15px;background:#f8f9fa;padding:10px;border-radius:8px">
+  <div class="resumo-linha"><span>Subtotal:</span> <span>R$ <span id="subtotal">0,00</span></span></div>
+  <div class="resumo-linha"><span>Envio / Frete:</span> <span>R$ <span id="val-frete">0,00</span></span></div>
+  <hr style="margin:8px 0;border:0;border-top:1px solid #ddd">
+  <div class="resumo-linha" style="font-weight:bold;font-size:1.1rem;color:#0f4c81"><span>Total:</span> <span>R$ <span id="total">0,00</span></span></div>
+</div>
+
+<div class="campo"><label>Seu Nome *</label><input type="text" id="nome" placeholder="Digite seu nome" oninput="updZap()"></div>
+<div class="campo"><label>Recebimento *</label>
+  <select id="entrega" onchange="mudarEnt()">
+    <option value="Retirada na Loja">🏪 Retirar na Loja - Rio do Ouro (Grátis)</option>
+    <option value="Entrega Local">🛵 Motoboy / Entrega Local (R$ 10,00)</option>
+    <option value="Correios/Transportadora">📦 Correios / Transportadora (R$ 22,00)</option>
+  </select>
+</div>
+
+<div class="campo" id="info-ret" style="background:#eef6ff;padding:8px;border-radius:6px;font-size:.85rem">📍 Retirada na Loja Física - RJ-106, Rio do Ouro, São Gonçalo/RJ</div>
+
+<div class="campo" id="box-end" style="display:none">
+  <label>CEP *</label>
+  <input type="text" id="cep" placeholder="00000-000" maxlength="9" onblur="buscarCEP()">
+  <label style="margin-top:8px">Endereço Completo *</label>
+  <input type="text" id="end" placeholder="Rua, Número, Bairro, Cidade" oninput="updZap()">
+</div>
+
+<div class="campo">
+  <label>Forma de Pagamento *</label>
+  <select id="pag" onchange="mudarPag()">
+    <option value="Pix">Pix (Copia e Cola com valor)</option>
+    <option value="Cartão">Cartão de Crédito / Débito</option>
+    <option value="Dinheiro">Dinheiro (Retirada ou Motoboy)</option>
+  </select>
+</div>
+
+<div class="pay-box pix-box" id="box-pix">
+  <div>Chave Pix (Telefone): <b>(21) 96760-1536</b></div>
+  <div style="font-size:.78rem;color:#2e7d32;margin-top:2px">Código Copia e Cola já com o valor total:</div>
+  <input type="text" id="pix-payload" class="pix-code" readonly>
+  <button type="button" class="btn-copy" onclick="copiarPix()">📋 Copiar Pix Copia e Cola</button>
+</div>
+
+<div class="pay-box card-box" id="box-cartao" style="display:none">
+  <div id="txt-cartao">💳 Pagamento na maquininha <b>Mercado Pago</b> no momento da retirada ou entrega.</div>
+</div>
+
+<div class="pay-box cash-box" id="box-dinheiro" style="display:none">
+  <label style="font-weight:bold;display:block;margin-bottom:4px">💵 Precisa de troco para quanto?</label>
+  <input type="text" id="troco" placeholder="Ex: Troco para R$ 100,00 (ou Sem troco)" oninput="updZap()" style="width:100%;padding:7px;border:1px solid #ccc;border-radius:4px">
+</div>
+
+</div><a id="link-zap" class="btn-whats" href="#" target="_blank" onclick="return validar()">🚀 Enviar Pedido no WhatsApp</a></div></div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxqUJKMryNx--hxaIgk0eVWoezzTc4VpRX92mgKW0PktIAQh1zNcYZVpnSPHe55E4M/exec";
+const ZAP = "5521967601536";
+const PIX_CHAVE = "+5521967601536";
+const PIX_NOME = "JCA PESCA E BAZAR";
+const PIX_CIDADE = "SAO GONCALO";
+
+let prods = [], cart = [], cat = "Todos";
+const IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg>";
+
+function carregarDados(rows) {
+  prods = (rows || []).map(r => ({
+    nome: String(r.nome || "").trim(),
+    sku: String(r.sku || "").trim(),
+    cat: String(r.categoria || "Geral").trim(),
+    desc: String(r.descricao || r.descrição || "").trim(),
+    preco: typeof r.preco === "number" ? r.preco : parseFloat(String(r.preco || "0").replace("R$","").replace(/\./g,"").replace(",",".")) || 0,
+    foto: (r.foto && String(r.foto).trim().startsWith("http")) ? String(r.foto).trim() : IMG,
+    est: parseInt(r.estoque) || 0
+  })).filter(p => p.nome && p.est > 0);
+
+  document.getElementById("cats").innerHTML = ["Todos", ...new Set(prods.map(p => p.cat))].map(c => `<button class="cat-btn ${c==='Todos'?'ativa':''}" onclick="setCat('${c}',this)">${c}</button>`).join("");
+  desenhar(prods);
+}
+
+fetch(API_URL, { redirect: "follow" })
+  .then(r => r.json())
+  .then(rows => carregarDados(rows))
+  .catch(() => {
+    document.getElementById("vitrine").innerHTML = "<p style='grid-column: 1/-1; padding: 20px; color: #777;'>Erro ao conectar com a planilha. Tente atualizar a página.</p>";
+  });
+
+function setCat(c, b){ cat = c; document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("ativa")); b.classList.add("ativa"); filtrar(); }
+
+function filtrar(){
+  const t = document.getElementById("busca").value.toLowerCase().trim();
+  document.getElementById("btn-limpar").style.display = t.length > 0 ? "block" : "none";
+  desenhar(prods.filter(p => (cat === "Todos" || p.cat === cat) && (p.nome.toLowerCase().includes(t) || p.sku.toLowerCase().includes(t) || p.desc.toLowerCase().includes(t))));
+}
+
+function limparBusca(){
+  document.getElementById("busca").value = "";
+  filtrar();
+  document.getElementById("busca").focus();
+}
+
+function drawDescription(desc) {
+  return desc ? `<div class="desc-curta">${desc}</div>` : `<div class="desc-curta" style="color:#aaa">Clique para ver detalhes do produto.</div>`;
+}
+
+// ALTERAR QUANTIDADE SELECIONADA NO INPUT DE CADA CARD
+function alterarQtdInput(inputId, delta, estMax = 9999) {
+  const el = document.getElementById(inputId);
+  if (!el) return;
+  let val = (parseInt(el.value) || 1) + delta;
+  if (val < 1) val = 1;
+  if (val > estMax) {
+    val = estMax;
+    alert("Quantidade máxima disponível em estoque: " + estMax);
+  }
+  el.value = val;
+}
+
+function desenhar(l){
+  document.getElementById("vitrine").innerHTML = l.map(p => `
+    <div class="card">
+      <div>
+        <img src="${p.foto}" onerror="this.src='${IMG}'" onclick="verDet('${p.sku}')">
+        <small style="color:#777">Cód: ${p.sku}</small>
+        <div style="font-weight:bold;margin:4px 0;cursor:pointer" onclick="verDet('${p.sku}')">${p.nome}</div>
+        ${drawDescription(p.desc)}
+        <span class="link-det" onclick="verDet('${p.sku}')">Ver descrição</span>
+      </div>
+      <div>
+        <div class="preco">R$ ${p.preco.toFixed(2).replace(".",",")}</div>
+        
+        <!-- SELETOR DE QUANTIDADE NO CARD -->
+        <div class="card-qtd-selector">
+          <button type="button" onclick="alterarQtdInput('qtd-${p.sku}', -1, ${p.est})">-</button>
+          <input type="number" id="qtd-${p.sku}" value="1" min="1" max="${p.est}" readonly>
+          <button type="button" onclick="alterarQtdInput('qtd-${p.sku}', 1, ${p.est})">+</button>
+        </div>
+
+        <button class="btn-add" onclick="addComQtd('${p.sku}')">+ Adicionar</button>
+      </div>
+    </div>`).join("") || "<p style='grid-column: 1/-1; padding: 20px 0; color: #777;'>Nenhum produto encontrado com esse termo.</p>";
+}
+
+function verDet(sku){
+  const p = prods.find(x => x.sku === sku);
+  if(!p) return;
+  document.getElementById("det-img").src = p.foto;
+  document.getElementById("det-sku").innerText = `Código: ${p.sku} | Categoria: ${p.cat} | Disponível: ${p.est} un.`;
+  document.getElementById("det-nome").innerText = p.nome;
+  document.getElementById("det-preco").innerText = `R$ ${p.preco.toFixed(2).replace(".",",")}`;
+  document.getElementById("det-desc").innerText = p.desc || "Produto disponível na JCA Pesca & Bazar. Entre em contato pelo WhatsApp para mais especificações técnicas.";
+  
+  const detQtdInput = document.getElementById("det-qtd-num");
+  detQtdInput.value = 1;
+  detQtdInput.setAttribute("max", p.est);
+  
+  document.getElementById("det-btn").onclick = () => {
+    const qtdPedida = parseInt(detQtdInput.value) || 1;
+    add(p.sku, qtdPedida);
+    fecharDet();
+  };
+  document.getElementById("modal-det").style.display = "flex";
+}
+function fecharDet(){ document.getElementById("modal-det").style.display = "none"; }
+
+// ADICIONAR AO CARRINHO RESPEITANDO A QUANTIDADE DO INPUT DO CARD
+function addComQtd(sku) {
+  const el = document.getElementById("qtd-" + sku);
+  const qtdDesejada = el ? (parseInt(el.value) || 1) : 1;
+  add(sku, qtdDesejada);
+}
+
+function add(sku, qtdAdicionar = 1){ 
+  const i = cart.find(x => x.sku === sku); 
+  const prod = prods.find(x => x.sku === sku);
+  if (!prod) return;
+
+  if(i){ 
+    if(i.qtd + qtdAdicionar <= i.est) {
+      i.qtd += qtdAdicionar;
+    } else { 
+      alert("Estoque máximo atingido. Você já possui " + i.qtd + " unidades no carrinho."); 
+    } 
+  } else { 
+    if(qtdAdicionar <= prod.est) {
+      cart.push({...prod, qtd: qtdAdicionar}); 
+    } else {
+      alert("Quantidade desejada é maior que o estoque disponível (" + prod.est + " un.).");
+    }
+  } 
+  att(); 
+}
+
+function mQtd(sku, d){ const i = cart.findIndex(x => x.sku === sku); if(i === -1) return; const n = cart[i].qtd + d; if(n > cart[i].est) return alert("Estoque máximo atingido."); cart[i].qtd = n; if(cart[i].qtd <= 0) cart.splice(i,1); att(); }
+
+function obterValorFrete() {
+  const tipo = document.getElementById("entrega").value;
+  if (tipo === "Retirada na Loja") return 0.00;
+  if (tipo === "Entrega Local") return 10.00;
+  return 22.00;
+}
+
+function att(){
+  const totalItens = cart.reduce((s, x) => s + x.qtd, 0);
+  document.getElementById("qtd").innerText = totalItens;
+  document.getElementById("itens").innerHTML = cart.map(x => `
+    <div class="item">
+      <div style="font-size:.88rem"><b>${x.nome}</b><br><small>R$ ${x.preco.toFixed(2).replace(".",",")} un.</small></div>
+      <div class="qtd-ctrl" style="display:flex;align-items:center;gap:6px">
+        <button onclick="mQtd('${x.sku}',-1)">-</button>
+        <span>${x.qtd}</span>
+        <button onclick="mQtd('${x.sku}',1)">+</button>
+      </div>
+    </div>`).join("") || "<p style='color:#777;font-size:.9rem'>Seu carrinho está vazio.</p>";
+
+  const sub = cart.reduce((s, x) => s + (x.preco * x.qtd), 0);
+  const frete = totalItens > 0 ? obterValorFrete() : 0;
+  const tot = sub + frete;
+
+  document.getElementById("subtotal").innerText = sub.toFixed(2).replace(".",",");
+  document.getElementById("val-frete").innerText = frete.toFixed(2).replace(".",",");
+  document.getElementById("total").innerText = tot.toFixed(2).replace(".",",");
+
+  document.getElementById("pix-payload").value = gerarPayloadPix(tot);
+  updZap();
+}
+
+function mudarEnt(){
+  const tipo = document.getElementById("entrega").value;
+  document.getElementById("info-ret").style.display = tipo === "Retirada na Loja" ? "block" : "none";
+  document.getElementById("box-end").style.display = tipo === "Retirada na Loja" ? "none" : "block";
+  mudarPag();
+  att();
+}
+
+function mudarPag(){
+  const pag = document.getElementById("pag").value;
+  const tipoEnt = document.getElementById("entrega").value;
+  document.getElementById("box-pix").style.display = pag === "Pix" ? "block" : "none";
+  document.getElementById("box-cartao").style.display = pag === "Cartão" ? "block" : "none";
+  document.getElementById("box-dinheiro").style.display = pag === "Dinheiro" ? "block" : "none";
+
+  if(pag === "Cartão"){
+    document.getElementById("txt-cartao").innerHTML = tipoEnt === "Correios/Transportadora"
+      ? "💳 Enviaremos o <b>Link de Pagamento seguro do Mercado Pago</b> pelo WhatsApp para você pagar no cartão."
+      : "💳 Pagamento na maquininha <b>Mercado Pago</b> no momento da retirada ou entrega.";
+  }
+  updZap();
+}
+
+function buscarCEP(){
+  const c = document.getElementById("cep").value.replace(/\D/g,"");
+  if(c.length !== 8) return;
+  fetch("https://viacep.com.br/ws/" + c + "/json/").then(r=>r.json()).then(d=>{
+    if(!d.erro) document.getElementById("end").value = `${d.logradouro}, Nº __, ${d.bairro}, ${d.localidade}/${d.uf}`;
+    updZap();
+  });
+}
+
+function gerarPayloadPix(valor){
+  const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+  const gui = f("00", "br.gov.bcb.pix");
+  const chave = f("01", PIX_CHAVE);
+  const infoConta = f("26", gui + chave);
+  const valStr = valor > 0 ? f("54", valor.toFixed(2)) : "";
+  const semCrc = f("00","01") + infoConta + f("52","0000") + f("53","986") + valStr + f("58","BR") + f("59",PIX_NOME) + f("60",PIX_CIDADE) + f("62",f("05","JCAPESCA")) + "6304";
+  let crc = 0xFFFF;
+  for(let i=0; i<semCrc.length; i++){
+    crc ^= semCrc.charCodeAt(i) << 8;
+    for(let j=0; j<8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+  }
+  return semCrc + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+}
+
+function copiarPix(){
+  const campo = document.getElementById("pix-payload");
+  campo.select();
+  navigator.clipboard.writeText(campo.value);
+  alert("Código Pix Copia e Cola copiado com o valor exato do pedido!");
+}
+
+function updZap(){
+  const nome = document.getElementById("nome").value.trim();
+  const ent = document.getElementById("entrega").value;
+  const cep = document.getElementById("cep").value.trim();
+  const end = document.getElementById("end").value.trim();
+  const pag = document.getElementById("pag").value;
+  const troco = document.getElementById("troco").value.trim();
+
+  const sub = cart.reduce((s, x) => s + (x.preco * x.qtd), 0);
+  const frete = cart.length > 0 ? obterValorFrete() : 0;
+  const tot = sub + frete;
+
+  let msg = `*NOVO PEDIDO - JCA PESCA & BAZAR*\n\n`;
+  msg += `*Cliente:* ${nome || "Não informado"}\n`;
+  msg += `*Itens:*\n` + cart.map(x => `• ${x.qtd}x ${x.nome} (Cód: ${x.sku}) - R$ ${(x.preco*x.qtd).toFixed(2).replace(".",",")}`).join("\n");
+  msg += `\n\n*Subtotal:* R$ ${sub.toFixed(2).replace(".",",")}`;
+  msg += `\n*Recebimento:* ${ent} (R$ ${frete.toFixed(2).replace(".",",")})`;
+  if(ent !== "Retirada na Loja") msg += `\n*Endereço:* ${end} - CEP: ${cep}`;
+  msg += `\n*Total:* R$ ${tot.toFixed(2).replace(".",",")}`;
+  msg += `\n*Pagamento:* ${pag}`;
+  if(pag === "Dinheiro" && troco) msg += ` (Troco: ${troco})`;
+  if(pag === "Pix") msg += ` (Enviarei o comprovante em seguida)`;
+  if(pag === "Cartão" && ent === "Correios/Transportadora") msg += ` (Aguardando link Mercado Pago)`;
+
+  document.getElementById("link-zap").href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(msg);
+}
+
+function validar(){
+  if(cart.length === 0){ alert("Adicione pelo menos 1 produto no carrinho."); return false; }
+  if(!document.getElementById("nome").value.trim()){ alert("Por favor, preencha seu nome."); return false; }
+  const ent = document.getElementById("entrega").value;
+  const pag = document.getElementById("pag").value;
+  if(ent !== "Retirada na Loja" && !document.getElementById("end").value.trim()){ alert("Por favor, preencha o endereço completo para entrega."); return false; }
+  if(ent === "Correios/Transportadora" && pag === "Dinheiro"){ alert("Pagamento em dinheiro não está disponível para envios pelos Correios. Escolha Pix ou Cartão."); return false; }
+  updZap();
+  return true;
+}
+
+function abrir(){ att(); document.getElementById("modal").style.display = "flex"; }
+function fechar(){ document.getElementById("modal").style.display = "none"; }
+</script>
+</body>
+</html>
